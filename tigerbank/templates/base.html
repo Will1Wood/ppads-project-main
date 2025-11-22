@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tiger Bank{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="container">
+
+  {# ------------------------------------------------------------ #}
+  {#   HEADER RESPONSIVO, MODERNO E ALINHADO                     #}
+  {#   OCULTO APENAS EM /tx/investimentos                       #}
+  {# ------------------------------------------------------------ #}
+  {% if request.endpoint != 'tx.investimentos' %}
+  <header class="main-header">
+      <div class="header-left">
+          {% if current_user.is_authenticated %}
+              <span class="welcome">Olá, {{ current_user.name.split(' ')[0] }}! 👋</span>
+          {% endif %}
+      </div>
+
+      <div class="header-right">
+          {% if current_user.is_authenticated %}
+          <form action="{{ url_for('auth.logout') }}" method="post">
+              <button class="btn-logout">SAIR</button>
+          </form>
+          {% endif %}
+      </div>
+  </header>
+  {% endif %}
+
+  {# ------------------------------------------------------------ #}
+  {#   FLASH MESSAGES                                            #}
+  {# ------------------------------------------------------------ #}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ 'success' if cat=='success' else 'error' }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {# ------------------------------------------------------------ #}
+  {#   CONTEÚDO DINÂMICO                                         #}
+  {# ------------------------------------------------------------ #}
+  {% block content %}{% endblock %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
